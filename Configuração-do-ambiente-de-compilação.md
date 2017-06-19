@@ -21,9 +21,9 @@ Instalar o MSYS2 (http://www.msys2.org/) em C:\msys64
   - Instale os pacotes do MSYS2:
     - pacman -S make pkg-config diffutils yasm tar patch
   - Instale os pacotes + toolchains do mingw32-w64, x86:
-    - pacman -S mingw-w64-i686-yasm mingw-w64-i686-gcc mingw-w64-i686-SDL
+    - pacman -S mingw-w64-i686-yasm mingw-w64-i686-gcc mingw-w64-i686-SDL mingw-w64-i686-SDL2
   - Instale os pacotes + toolchains do mingw32-w64, x64:
-    - pacman -S mingw-w64-x86_64-yasm mingw-w64-x86_64-gcc mingw-w64-x86_64-SDL
+    - pacman -S mingw-w64-x86_64-yasm mingw-w64-x86_64-gcc mingw-w64-x86_64-SDL mingw-w64-x86_64-SDL2
   - Feche a janela do bash;
 
 
