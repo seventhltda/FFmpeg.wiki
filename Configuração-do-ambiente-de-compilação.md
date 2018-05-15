@@ -11,7 +11,7 @@ Instalar o MSYS2 (http://www.msys2.org/) em C:\msys64
 - Deixar o chebox do "Run..." marcado e executar o MSYS2;
 - No bash, digitar os comandos (ele solicitará a confirmação):
   - pacman -Syu
-- Caso apareça os seguintes conflitos, prossiga com "Sim"
+- Caso apareçam os seguintes conflitos, prossiga com "Sim"
   - msys2-runtime e catgets estão em conflito. Remover catgets? [s/N] s
   - msys2-runtime e libcatgets estão em conflito. Remover libcatgets? [s/N] s
 - Provavelmente será necessário reiniciar o MSYS2, feche a janela do bash;
