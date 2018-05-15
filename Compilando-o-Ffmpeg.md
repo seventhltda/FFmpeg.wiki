@@ -1,4 +1,4 @@
 - Clonar o repositório obrigatoriamente em D:\FFMpeg
 - Switch para a branch/tag da versão desejada
   - Exemplo: branch 3.2.4
-- Apos ter instalado o MSYS (ver pagina na Wiki para isso), executar D:\ffmpeg\build\build.bat
+- Apos ter instalado o MSYS (ver [página](https://github.com/seventhltda/FFmpeg/wiki/Configura%C3%A7%C3%A3o-do-ambiente-de-compila%C3%A7%C3%A3o) na Wiki para isso), executar D:\ffmpeg\build\build.bat
