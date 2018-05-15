@@ -1,0 +1,4 @@
+- Clonar o repositório obrigatoriamente em D:\FFMpeg
+- Switch para a branch/tag da versão desejada
+  - Exemplo: branch 3.2.4
+- Apos ter instalado o MSYS (ver pagina na Wiki para isso), executar D:\ffmpeg\build\build.bat
