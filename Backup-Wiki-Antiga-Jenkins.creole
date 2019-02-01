@@ -1,0 +1,87 @@
+= Jenkins/FFMpeg =
+
+== Setup do ambiente ==
+
+Descritivo de instalação das ferramentas necessárias para a máquina Jenkins compilar o FFMpeg.
+
+=== SVN ===
+
+Repositório mais atual está em:
+  * https://servarq:8443/svn/ffMpeg/branches/ffmpeg-2.3.5/
+
+* Estamos trabalhando com a versão 2.3.5 (mais atualizada compatível com os headers que temos para Delphi: headers 2.3.4)
+
+=== MinGW ===
+
+Compilador C/C++ e ambiente de desenvolvimento (msys)
+
+Link do instalador: [http://sourceforge.net/projects/mingw/files/Installer/mingw-get-setup.exe]
+
+Caminho padrão: C:\MinGW
+
+Depois de instalado, selecionar os seguintes pacotes para instalação:
+ * mingw-developer-toolkit
+ * mingw32-base
+ * mingw32-gcc-g++
+
+=== pkg-config ===
+
+O GTK é um conjunto de ferramentas incluindo o pkg-config.
+
+Extrair o conteúdo do arquivo '''gtk+-bundle_3.6.4-20131201_win64.zip''' no caminho:
+
+{{{
+C:\gtk\bin
+}}}
+
+=== yasm ===
+
+Yasm é necessário para compilação otimizada da FFMpeg. Copiar o binário '''yasm-1.3.0-win32.exe''' para o seguinte path:
+
+{{{
+C:\MinGW\bin\yasm.exe
+}}}
+
+'''Importante:''' Lembrar de renomear o arquivo para '''yasm.exe'''
+
+== New Build in Jenkins ==
+
+{{{
+REM -- Compilação reduzida --
+
+SET PATH=C:\MinGW\bin;C:\MinGW\msys\1.0\bin;C:\gtk\bin
+SET LDFLAGS=%LDFLAGS% -static-libgcc
+make distclean
+make clean
+bash.exe ./configure --disable-static --disable-debug --disable-network --disable-filters --disable-indevs --disable-bsfs --disable-ffserver --disable-ffplay --disable-decoders --disable-demuxers --disable-encoders --disable-muxers --disable-protocols --enable-decoder=h264 --enable-decoder=mjpeg --enable-decoder=mpeg1video --enable-decoder=mpeg2video --enable-decoder=mpeg4 --enable-decoder=mpegvideo --enable-decoder=pcm_mulaw --enable-decoder=pcm_alaw --enable-decoder=adpcm_ct --enable-decoder=adpcm_ima_apc --enable-decoder=adpcm_g726 --enable-decoder=aac --enable-demuxer=h264 --enable-demuxer=m4v --enable-demuxer=mjpeg --enable-demuxer=mpegps --enable-demuxer=mpegts --enable-demuxer=mpegtsraw --enable-demuxer=mpegvideo --enable-demuxer=pcm_mulaw --enable-demuxer=pcm_alaw --enable-demuxer=aac --enable-encoder=pcm_mulaw --enable-encoder=pcm_alaw --enable-encoder=adpcm_g726 --enable-encoder=aac --enable-shared --enable-memalign-hack --enable-cross-compile --enable-gpl --enable-nonfree --arch=x86 --target-os=mingw32
+make
+copy libavcodec\avcodec-55.dll \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\
+copy libavdevice\avdevice-55.dll \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\
+copy libavfilter\avfilter-4.dll \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\
+copy libavformat\avformat-55.dll \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\
+copy libavutil\avutil-52.dll \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\
+copy libswresample\swresample-0.dll \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\
+copy libswscale\swscale-2.dll \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\
+copy ffmpeg.exe \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\
+pushd \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\
+ffmpeg.exe -formats >formats.txt
+ffmpeg.exe -codecs >codecs.txt
+
+REM -- Compilação completa --
+
+make distclean
+make clean
+bash.exe ./configure --enable-shared --disable-static --enable-memalign-hack --enable-gpl --enable-ffplay --enable-cross-compile --enable-nonfree --arch=x86 --target-os=mingw32
+make
+copy libavcodec\avcodec-55.dll \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\Completa
+copy libavdevice\avdevice-55.dll \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\Completa
+copy libavfilter\avfilter-4.dll \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\Completa
+copy libavformat\avformat-55.dll \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\Completa
+copy libavutil\avutil-52.dll \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\Completa
+copy libswresample\swresample-0.dll \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\Completa
+copy libswscale\swscale-2.dll \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\Completa
+copy ffmpeg.exe \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\Completa
+pushd \\servarq\Seventh\Desenvolvimento\Dependencias-DLLs\FFMpegBuild\Completa
+ffmpeg.exe -formats >formats.txt
+ffmpeg.exe -codecs >codecs.txt
+}}}
